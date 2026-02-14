@@ -1,0 +1,26 @@
+/**
+ * This file is required for Android App Links. It tells Android that your domain is associated with your app so that HTTPS deep links open the app directly.
+ *Hosting Location : https://<your-domain>/.well-known/assetlinks.json
+ * Replace <your-domain> with your actual domain.
+ * It must be served over HTTPS.
+ */
+
+/**
+ * Testing:
+ adb shell am start -a android.intent.action.VIEW \
+-d "https://rizon/verify?token=YOUR_TOKEN&email=YOUR_EMAIL"
+ */
+
+[
+    {
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "com.rizonapp",
+        "package_name": "com.rizonapp",
+        "sha256_cert_fingerprints": [
+          "E2:7D:AE:80:AE:D2:0C:DD:62:F5:5D:9F:23:73:C1:DA:3E:90:5A:E1:E7:4A:DD:C4:84:80:18:A7:F8:0F:91:77"
+        ]
+      }
+    }
+]
+  
